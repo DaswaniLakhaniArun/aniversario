@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noche de rock</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a gift reveal, loud and joyful but tidy
+   IDEA a concert poster + entrada for a one-night show where mamá y papá are the headliners
+   PICTURE a stage at night: sweeping spotlights, speaker stacks, their two faces as the stars
+   COLOUR near-black stage #120b0d, stage red #e3343d, warm cream light #fff3e2; fixed night palette
+   TYPE Anton for poster lettering + DM Sans for the details
+   LAYOUT one object, one screen: stage on top, big title, ticket stub, closing line; same on desktop, centred at 520px */
+:root{color-scheme:dark;--bg:#120b0d;--ink:#fff3e2;--red:#e3343d;--soft:#cdbfb0;--card:#1d1316;--line:#3a2a2e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.5 'DM Sans',system-ui,sans-serif;overflow-x:clip;padding:0 max(16px,env(safe-area-inset-left,0px)) 40px}
+.wrap{max-width:520px;margin:0 auto}
+.top{display:flex;justify-content:space-between;gap:12px;padding:22px 2px 10px;font-size:14px;color:var(--soft)}
+.top b{color:var(--ink);font-weight:700}
+.stage{position:relative;aspect-ratio:400/400;border-radius:22px;overflow:hidden;background:#0b0607}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.beam{transform-box:view-box;animation:sway 5s ease-in-out infinite alternate}
+.beam.l{transform-origin:70px 118px}
+.beam.r{transform-origin:330px 118px;animation-delay:-2.5s}
+@keyframes sway{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+.note{transform-box:fill-box;animation:rise 4.5s ease-in infinite;opacity:0}
+.note:nth-of-type(2){animation-delay:-1.1s}.note:nth-of-type(3){animation-delay:-2.3s}.note:nth-of-type(4){animation-delay:-3.4s}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.95}100%{transform:translateY(-90px);opacity:0}}
+.steam{animation:steam 2.6s ease-out infinite;opacity:0}
+.steam.b{animation-delay:-1.3s}
+@keyframes steam{0%{transform:translateY(4px);opacity:0}30%{opacity:.8}100%{transform:translateY(-16px);opacity:0}}
+.neon{animation:flick 6s steps(1) infinite}
+@keyframes flick{0%,100%{opacity:1}47%{opacity:.35}48%{opacity:1}52%{opacity:.4}53%{opacity:1}}
+.twk{animation:twk 3s ease-in-out infinite alternate}
+@keyframes twk{from{opacity:.25}to{opacity:1}}
+.duo{position:absolute;left:0;right:0;bottom:17%;display:flex;justify-content:center;gap:8%}
+.star{width:29%;display:flex;flex-direction:column;align-items:center;gap:8px;animation:drop .9s cubic-bezier(.3,1.6,.5,1) both}
+.star:nth-child(2){animation-delay:.25s}
+@keyframes drop{from{transform:translateY(-140%) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+.face{width:100%;aspect-ratio:1;border-radius:50%;border:5px solid var(--red);background:radial-gradient(circle at 50% 38%,#4a3236 0 22%,transparent 23%),radial-gradient(ellipse at 50% 105%,#4a3236 0 45%,#2a1b1e 46%);box-shadow:0 0 0 3px #0b0607,0 0 0 6px var(--ink);overflow:hidden;display:grid;place-items:center}
+.face img{width:100%;height:100%;object-fit:cover;display:block}
+.face span{align-self:end;margin-bottom:10%;font-size:12px;color:var(--soft)}
+.tag{font-family:Anton,Impact,sans-serif;font-size:clamp(18px,5.4vw,26px);letter-spacing:.01em;line-height:1;background:var(--ink);color:var(--bg);padding:5px 12px 4px;border-radius:6px;transform:rotate(-3deg)}
+.star:nth-child(2) .tag{transform:rotate(3deg)}
+.tag{text-align:center;max-width:112%;white-space:nowrap;font-size:clamp(14px,4.2vw,22px)}
+h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(46px,13vw,72px);line-height:.98;letter-spacing:-.01em;margin:22px 0 6px;text-wrap:balance;animation:pop .7s .55s ease-out both}
+h1 em{font-style:normal;color:var(--red)}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+.lead{margin:0 0 22px;font-size:17px;color:var(--soft);max-width:34em}
+.ticket{display:grid;grid-template-columns:minmax(0,1fr) auto;background:var(--ink);color:#1a1012;border-radius:16px;position:relative;overflow:hidden}
+.main{padding:20px 20px 18px}
+.venue{font-family:Anton,Impact,sans-serif;font-size:26px;line-height:1.05;margin:0 0 14px}
+.rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin:0}
+.rows div{display:flex;flex-direction:column}
+.rows dt{font-size:13px;color:#6a5a5d}
+.rows dd{margin:0;font-weight:700;font-size:16px;white-space:nowrap}
+.stub{width:96px;border-left:2px dashed #b9a9a0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px 8px;background:var(--red);color:var(--ink)}
+.stub b{font-family:Anton,Impact,sans-serif;font-size:40px;line-height:1;font-weight:400}
+.stub small{font-size:13px;text-align:center;line-height:1.25}
+.ticket::before,.ticket::after{content:"";position:absolute;right:86px;width:20px;height:20px;border-radius:50%;background:var(--bg)}
+.ticket::before{top:-10px}.ticket::after{bottom:-10px}
+.code{grid-column:1/-1;height:34px;margin:0 20px 18px;background:repeating-linear-gradient(90deg,#1a1012 0 2px,transparent 2px 4px,#1a1012 4px 7px,transparent 7px 9px,#1a1012 9px 10px,transparent 10px 13px)}
+.end{margin:26px 0 0;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--card);font-size:17px}
+.end b{color:var(--red)}
+.again{margin-top:14px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 15px 'DM Sans',sans-serif;cursor:pointer}
+.again:hover{border-color:var(--ink)}
+.again:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+@media(max-width:380px){.stub{width:80px}.ticket::before,.ticket::after{right:70px}.rows{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.beam,.star,h1,.note,.steam,.neon,.twk{animation:none}.note,.steam{opacity:.8}}
+</style>
+</head>
+<body>
+<main class="wrap" id="show">
+  <div class="top"><span><b>Gira de aniversario</b></span><span>Una sola fecha</span></div>
+
+  <div class="stage" aria-label="Escenario con focos donde Guns N' Sharmis y Sanjovi son las estrellas">
+    <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2a1124"/>
+          <stop offset=".75" stop-color="#0b0607"/>
+        </linearGradient>
+        <linearGradient id="bm" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff3e2" stop-opacity=".5"/>
+          <stop offset="1" stop-color="#fff3e2" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="fl" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3a1418"/>
+          <stop offset="1" stop-color="#120b0d"/>
+        </linearGradient>
+        <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#e3343d" stop-opacity=".45"/>
+          <stop offset="1" stop-color="#e3343d" stop-opacity="0"/>
+        </radialGradient>
+        <g id="gtr">
+          <rect x="-3.5" y="-120" width="7" height="72" fill="#c99a6b"/>
+          <rect x="-6.5" y="-138" width="13" height="20" rx="3" fill="currentColor"/>
+          <ellipse cx="0" cy="-27" rx="25" ry="23" fill="currentColor"/>
+          <ellipse cx="0" cy="-54" rx="18" ry="16" fill="currentColor"/>
+          <path d="M-14,-46 Q-4,-62 10,-48 Q16,-30 4,-14 Q-16,-12 -14,-46Z" fill="#fff3e2" opacity=".9"/>
+          <rect x="-8" y="-46" width="16" height="4" rx="1.5" fill="#1a1012"/>
+          <rect x="-8" y="-34" width="16" height="4" rx="1.5" fill="#1a1012"/>
+          <rect x="-9" y="-20" width="18" height="3" fill="#1a1012"/>
+          <path d="M-1.6,-134V-18M0,-134V-18M1.6,-134V-18" stroke="#fff3e2" stroke-width=".5" opacity=".7"/>
+          <ellipse cx="0" cy="-27" rx="25" ry="23" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="2"/>
+        </g>
+        <g id="gout" fill="none">
+          <ellipse cx="0" cy="-27" rx="25" ry="23"/>
+          <ellipse cx="0" cy="-54" rx="18" ry="16"/>
+          <rect x="-4" y="-120" width="8" height="66"/>
+          <rect x="-7" y="-138" width="14" height="18" rx="3"/>
+        </g>
+        <g id="palm">
+          <path d="M0,0 C4,-40 -6,-80 6,-118" stroke="#2c1a12" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <g fill="#1f4a35">
+            <path d="M6,-118 C-20,-130 -42,-118 -54,-98 C-34,-112 -16,-114 6,-114Z"/>
+            <path d="M6,-118 C30,-132 52,-122 62,-100 C42,-114 24,-114 6,-114Z"/>
+            <path d="M6,-118 C-6,-142 -30,-150 -46,-140 C-26,-138 -10,-130 6,-116Z"/>
+            <path d="M6,-118 C20,-146 44,-150 56,-136 C38,-136 22,-128 6,-116Z"/>
+            <path d="M6,-118 C2,-140 6,-156 14,-162 C12,-146 12,-132 8,-116Z"/>
+          </g>
+        </g>
+        <g id="spk">
+          <rect x="0" y="0" width="58" height="96" rx="5" fill="#1f1417" stroke="#3a2a2e" stroke-width="2"/>
+          <circle cx="29" cy="28" r="15" fill="#0b0607" stroke="#4a363a" stroke-width="3"/>
+          <circle cx="29" cy="70" r="19" fill="#0b0607" stroke="#4a363a" stroke-width="3"/>
+          <circle cx="29" cy="70" r="7" fill="#2a1b1e"/>
+        </g>
+        <path id="nt" d="M0,0 v-22 l14,-5 v20" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+      </defs>
+      <rect width="400" height="400" fill="url(#sky)"/>
+      <g id="stars"></g>
+      <circle cx="350" cy="44" r="17" fill="#fff3e2"/>
+      <circle cx="344" cy="40" r="3" fill="#e9dccb"/><circle cx="355" cy="51" r="2.2" fill="#e9dccb"/>
+      <use href="#palm" x="34" y="300"/>
+      <use href="#palm" x="372" y="292" transform="scale(-1 1) translate(-744 0)"/>
+      <rect x="62" y="150" width="54" height="170" fill="#160d10"/>
+      <rect x="284" y="134" width="56" height="186" fill="#160d10"/>
+      <rect x="112" y="74" width="176" height="246" fill="#1e1317"/>
+      <rect x="168" y="58" width="64" height="16" fill="#1e1317"/>
+      <rect x="112" y="74" width="176" height="3" fill="#3a2a2e"/>
+      <g id="win"></g>
+      <g transform="translate(200 52) rotate(-24) scale(.36)">
+        <use href="#gout" stroke="#e3343d" stroke-width="16" opacity=".22"/>
+        <use href="#gout" class="neon" stroke="#ff5a62" stroke-width="5"/>
+      </g>
+      <ellipse cx="200" cy="250" rx="210" ry="120" fill="url(#glow)"/>
+      <rect x="26" y="112" width="348" height="8" fill="#2a1b1e"/>
+      <g class="beam l"><polygon points="62,118 78,118 196,340 18,340" fill="url(#bm)"/></g>
+      <g class="beam r"><polygon points="322,118 338,118 382,340 204,340" fill="url(#bm)"/></g>
+      <circle cx="70" cy="121" r="8" fill="#fff3e2"/>
+      <circle cx="330" cy="121" r="8" fill="#fff3e2"/>
+      <circle cx="200" cy="121" r="6" fill="#e3343d"/>
+      <rect x="0" y="322" width="400" height="78" fill="url(#fl)"/>
+      <rect x="0" y="322" width="400" height="3" fill="#e3343d"/>
+      <use href="#spk" x="338" y="228"/>
+      <rect x="338" y="218" width="58" height="12" rx="3" fill="#2a1b1e"/>
+      <circle cx="350" cy="224" r="2.5" fill="#fff3e2"/><circle cx="362" cy="224" r="2.5" fill="#fff3e2"/><circle cx="374" cy="224" r="2.5" fill="#fff3e2"/>
+      <use href="#gtr" style="color:#fff3e2" transform="translate(330 324) rotate(14)"/>
+      <path d="M30,324 L42,284 L54,324 M36,304 H48" stroke="#4a363a" stroke-width="3" fill="none"/>
+      <use href="#gtr" style="color:#e3343d" transform="translate(42 318) rotate(-6)"/>
+      <g fill="#fff3e2" class="notes">
+        <use href="#nt" class="note" style="color:#fff3e2" x="96" y="300"/>
+        <use href="#nt" class="note" style="color:#e3343d" x="300" y="290"/>
+        <use href="#nt" class="note" style="color:#fff3e2" x="160" y="250"/>
+        <use href="#nt" class="note" style="color:#ff8a7a" x="250" y="236"/>
+      </g>
+      <g transform="translate(16 350)">
+        <path class="steam" d="M10,-6 q-5,-7 0,-14 q5,-7 0,-14" stroke="#fff3e2" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path class="steam b" d="M20,-6 q-5,-7 0,-14 q5,-7 0,-14" stroke="#fff3e2" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M30,6 h6 a7,7 0 0 1 0,14 h-6" stroke="#fff3e2" stroke-width="3" fill="none"/>
+        <rect x="0" y="0" width="31" height="30" rx="4" fill="#fff3e2"/>
+        <rect x="0" y="9" width="31" height="6" fill="#e3343d"/>
+        <ellipse cx="17" cy="32" rx="24" ry="4" fill="#3a2a2e"/>
+      </g>
+      <g>
+        <path d="M120,372 l10,0 q2,8 -5,14 q-7,-6 -5,-14Z" fill="#e3343d" transform="rotate(-20 125 378)"/>
+        <path d="M286,380 l10,0 q2,8 -5,14 q-7,-6 -5,-14Z" fill="#fff3e2" transform="rotate(25 291 386)"/>
+        <path d="M352,364 l10,0 q2,8 -5,14 q-7,-6 -5,-14Z" fill="#e3343d" transform="rotate(10 357 370)"/>
+      </g>
+    </svg>
+    <div class="duo">
+      <div class="star"><div class="face" id="f1"><img src="img/mama.jpg" alt="Mamá"></div><div class="tag">GUNS N' SHARMIS</div></div>
+      <div class="star"><div class="face" id="f2"><img src="img/papa.jpg" alt="Papá"></div><div class="tag">SANJOVI</div></div>
+    </div>
+  </div>
+
+  <h1>Una noche de <em>rock</em> para dos</h1>
+  <p class="lead">Sin clientes, sin paquetes y sin despertador. Solo piscina, música y ustedes dos.</p>
+
+  <section class="ticket" aria-label="Entrada">
+    <div class="main">
+      <p class="venue">Hard Rock Hotel Tenerife</p>
+      <dl class="rows">
+        <div><dt>Entrada</dt><dd>Sáb 16 ene 2027</dd></div>
+        <div><dt>Salida</dt><dd>Dom 17 ene 2027</dd></div>
+        <div><dt>Estancia</dt><dd>1 noche</dd></div>
+        <div><dt>Dónde</dt><dd>Adeje, sur de Tenerife</dd></div>
+      </dl>
+    </div>
+    <div class="stub"><small>Admite</small><b>2</b><small>Solo ustedes dos</small></div>
+    <div class="code" aria-hidden="true"></div>
+  </section>
+
+  <p class="end">Pero quietos, que la noche no acaba aquí… <b>abran el otro sobre.</b></p>
+  <button class="again" id="again" type="button">Repetir la entrada en escena</button>
+</main>
+<script>
+{
+  let seed = 7;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const NS = 'http://www.w3.org/2000/svg';
+  const add = (g, tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); g.appendChild(e); return e; };
+  const stars = document.getElementById('stars');
+  for (let i = 0; i < 46; i++) {
+    const x = rnd() * 400, y = rnd() * 120;
+    if (Math.hypot(x - 350, y - 44) < 26) continue;
+    const st = add(stars, 'circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: (0.5 + rnd() * 1.2).toFixed(2), fill: '#fff3e2' });
+    if (rnd() < .35) { st.setAttribute('class', 'twk'); st.style.animationDelay = (-rnd() * 3).toFixed(2) + 's'; }
+  }
+  const win = document.getElementById('win');
+  [[62,150,54,170],[284,134,56,186],[112,74,176,246]].forEach(([bx,by,bw,bh]) => {
+    for (let y = by + 12; y < by + bh - 16; y += 16)
+      for (let x = bx + 8; x < bx + bw - 10; x += 15) {
+        const r = rnd();
+        add(win, 'rect', { x, y, width: 8, height: 9, rx: 1, fill: r < .45 ? '#ffd9a0' : r < .55 ? '#ff8a7a' : '#2a1b1e', opacity: r < .55 ? (0.55 + rnd() * .45).toFixed(2) : 1 });
+      }
+  });
+  const btn = document.getElementById('again');
+  btn.addEventListener('click', () => {
+    const els = document.querySelectorAll('.star, h1');
+    els.forEach(el => { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; });
+  });
+}
+</script>
+</body>
+</html>

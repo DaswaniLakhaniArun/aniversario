@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cena en Kensei</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: the second reveal, warm and a little more elegant than the rock one
+   IDEA a reservation card from a Japanese counter, stamped with the restaurant's hanko, mamá y papá as the guests of honour
+   PICTURE a rayed rising sun over the sea with La Gomera on the horizon, swinging lanterns, falling petals, a counter with nigiri, sake and a katana
+   COLOUR ink #141012, washi #f6efe3, vermilion #d23b26, sunset coral, deep sea teal; fixed evening palette
+   TYPE Shippori Mincho for titles and the stamp + DM Sans for details
+   LAYOUT one object, one screen: scene on top, title, reservation card, closing line; centred at 520px on desktop */
+:root{color-scheme:dark;--bg:#141012;--ink:#f6efe3;--red:#d23b26;--soft:#cfc3b4;--card:#1f191b;--line:#3a3033}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.5 'DM Sans',system-ui,sans-serif;overflow-x:clip;padding:0 max(16px,env(safe-area-inset-left,0px)) 40px}
+.wrap{max-width:520px;margin:0 auto}
+.top{display:flex;justify-content:space-between;gap:12px;padding:22px 2px 10px;font-size:14px;color:var(--soft)}
+.top b{color:var(--ink);font-weight:700}
+.stage{position:relative;aspect-ratio:1;border-radius:22px;overflow:hidden;background:#1b1420}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.lant{transform-box:view-box;animation:swing 3.6s ease-in-out infinite alternate}
+.lant.b{animation-delay:-1.8s}
+@keyframes swing{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.pet{transform-box:fill-box;transform-origin:center;animation:fall linear infinite}
+@keyframes fall{from{transform:translate(0,-30px) rotate(0)}to{transform:translate(-60px,430px) rotate(400deg)}}
+.rays{transform-box:view-box;transform-origin:210px 206px;animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.glint{animation:glint 2.4s ease-in-out infinite alternate}
+.glint:nth-child(2n){animation-delay:-1.2s}
+@keyframes glint{from{opacity:.15}to{opacity:.85}}
+.duo{position:absolute;left:0;right:0;bottom:23%;display:flex;justify-content:center;gap:8%}
+.star{width:29%;display:flex;flex-direction:column;align-items:center;gap:8px;animation:drop .9s cubic-bezier(.3,1.6,.5,1) both}
+.star:nth-child(2){animation-delay:.25s}
+@keyframes drop{from{transform:translateY(-140%) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+.face{width:100%;aspect-ratio:1;border-radius:50%;border:5px solid var(--red);background:radial-gradient(circle at 50% 38%,#4b3a3a 0 22%,transparent 23%),radial-gradient(ellipse at 50% 105%,#4b3a3a 0 45%,#2b2224 46%);box-shadow:0 0 0 3px #141012,0 0 0 6px var(--ink);overflow:hidden;display:grid;place-items:center}
+.face img{width:100%;height:100%;object-fit:cover;display:block}
+.face span{align-self:end;margin-bottom:10%;font-size:12px;color:var(--soft)}
+.tag{font-family:'Shippori Mincho',serif;font-weight:800;font-size:clamp(17px,5vw,24px);line-height:1;background:var(--ink);color:var(--bg);padding:6px 12px 5px;border-radius:4px;transform:rotate(-3deg)}
+.star:nth-child(2) .tag{transform:rotate(3deg)}
+.tag{text-align:center;max-width:112%;white-space:nowrap;font-size:clamp(14px,4.2vw,22px)}
+h1{font-family:'Shippori Mincho',serif;font-weight:800;font-size:clamp(40px,11vw,62px);line-height:1.04;letter-spacing:-.02em;margin:22px 0 8px;text-wrap:balance;animation:pop .7s .55s ease-out both}
+h1 em{font-style:normal;color:var(--red)}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+.lead{margin:0 0 22px;font-size:17px;color:var(--soft);max-width:34em}
+.card{display:grid;grid-template-columns:minmax(0,1fr) auto;background:var(--ink);color:#1c1517;border-radius:16px;position:relative;overflow:hidden}
+.main{padding:20px 20px 20px}
+.venue{font-family:'Shippori Mincho',serif;font-weight:800;font-size:28px;line-height:1.05;margin:0 0 2px}
+.sub{margin:0 0 14px;font-size:14px;color:#6c5e5b}
+.rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin:0}
+.rows div{display:flex;flex-direction:column}
+.rows dt{font-size:13px;color:#6c5e5b}
+.rows dd{margin:0;font-weight:700;font-size:16px}
+.side{width:104px;border-left:2px dashed #c3b4a6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px 8px;background:#efe4d3}
+.hanko{width:64px;height:64px;border-radius:8px;background:var(--red);color:var(--ink);display:grid;place-items:center;font-family:'Shippori Mincho',serif;font-weight:800;font-size:26px;line-height:1.05;writing-mode:vertical-rl;transform:rotate(-4deg);box-shadow:inset 0 0 0 3px #efe4d3,inset 0 0 0 5px var(--red)}
+.side small{font-size:13px;text-align:center;line-height:1.3;color:#4a3d3b}
+.side small b{display:block;font-family:'Shippori Mincho',serif;font-size:15px;color:#1c1517}
+.end{margin:26px 0 0;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.end p{margin:0}
+.end .big{font-family:'Shippori Mincho',serif;font-weight:800;font-size:26px;line-height:1.15;color:var(--red)}
+.end .sm{font-size:17px;margin-top:4px}
+.again{margin-top:14px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 15px 'DM Sans',sans-serif;cursor:pointer}
+.again:hover{border-color:var(--ink)}
+.again:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+@media(max-width:380px){.side{width:86px}.rows{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.rays,.lant,.pet,.glint,.star,h1{animation:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><span><b>Segunda parte</b></span><span>Esa misma noche</span></div>
+
+  <div class="stage" aria-label="Sol naciente con rayos sobre el mar, farolillos y una barra de sushi, con Sashimili y Sanyurai como invitados de honor">
+    <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fbf5ea"/>
+          <stop offset="1" stop-color="#f3dcc4"/>
+        </linearGradient>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1d4a55"/>
+          <stop offset="1" stop-color="#0c2328"/>
+        </linearGradient>
+        <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#8a5530"/>
+          <stop offset="1" stop-color="#4a2b17"/>
+        </linearGradient>
+        <g id="petal"><path d="M0,0 C4,-6 10,-4 8,2 C6,7 1,6 0,0Z" fill="#f2a0ab" stroke="#c9707d" stroke-width=".6"/></g>
+        <g id="lantern">
+          <line x1="0" y1="0" x2="0" y2="40" stroke="#3a3033" stroke-width="2"/>
+          <rect x="-10" y="38" width="20" height="6" rx="2" fill="#141012"/>
+          <ellipse cx="0" cy="70" rx="24" ry="28" fill="#d23b26"/>
+          <ellipse cx="-7" cy="64" rx="7" ry="16" fill="#f07a5a" opacity=".55"/>
+          <path d="M-23,58 Q0,62 23,58 M-24,70 Q0,74 24,70 M-23,82 Q0,86 23,82" stroke="#8f2214" stroke-width="1.5" fill="none"/>
+          <rect x="-10" y="96" width="20" height="6" rx="2" fill="#141012"/>
+          <line x1="0" y1="102" x2="0" y2="116" stroke="#141012" stroke-width="2"/>
+        </g>
+        <g id="nigiri">
+          <ellipse cx="0" cy="0" rx="17" ry="8" fill="#fbf6ec"/>
+          <path d="M-19,-3 Q0,-14 19,-4 Q16,4 0,2 Q-15,4 -19,-3Z" fill="currentColor"/>
+          <path d="M-12,-6 l6,4 M-3,-8 l6,5 M6,-8 l6,5" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/>
+        </g>
+      </defs>
+      <rect width="400" height="400" fill="url(#sky)"/>
+      <g id="rays" class="rays"></g>
+      <circle cx="210" cy="206" r="56" fill="#d23b26"/>
+      <path d="M232,206 C246,196 262,184 280,183 C296,182 312,192 326,200 C336,204 346,205 360,206Z" fill="#3b1e2c"/>
+      <rect x="0" y="206" width="400" height="120" fill="url(#sea)"/>
+      <g fill="#ef7a5c">
+        <rect class="glint" x="176" y="214" width="68" height="3" rx="1.5"/>
+        <rect class="glint" x="186" y="224" width="48" height="3" rx="1.5"/>
+        <rect class="glint" x="194" y="234" width="32" height="3" rx="1.5"/>
+        <rect class="glint" x="200" y="244" width="20" height="2.5" rx="1.25"/>
+      </g>
+      <g stroke="#6fa3a8" stroke-width="2" fill="none" opacity=".55" stroke-linecap="round">
+        <path d="M20,236 q10,-6 20,0 t20,0"/><path d="M300,248 q10,-6 20,0 t20,0"/><path d="M90,262 q10,-6 20,0 t20,0"/><path d="M330,272 q10,-6 20,0 t20,0"/>
+      </g>
+      <g class="lant" style="transform-origin:58px 0"><use href="#lantern" x="58" y="0"/></g>
+      <g class="lant b" style="transform-origin:342px 0"><use href="#lantern" x="342" y="0"/></g>
+      <path d="M0,0 Q200,26 400,0" stroke="#141012" stroke-width="3" fill="none"/>
+      <g id="petals"></g>
+      <rect x="0" y="312" width="400" height="88" fill="url(#wood)"/>
+      <rect x="0" y="312" width="400" height="5" fill="#a96c3f"/>
+      <g stroke="#3d2312" stroke-opacity=".35" stroke-width="1.2"><path d="M0,340 H400 M0,366 H400"/></g>
+      <g transform="translate(22 386)">
+        <path d="M8,0 C2,-10 4,-24 10,-30 V-44 H20 V-30 C26,-24 28,-10 22,0Z" fill="#efe4d3"/>
+        <rect x="10" y="-48" width="10" height="5" rx="1" fill="#d23b26"/>
+        <rect x="8" y="-20" width="14" height="8" fill="#141012"/>
+        <path d="M36,0 h14 l-2,-12 h-10Z" fill="#efe4d3"/>
+        <path d="M54,0 h14 l-2,-12 h-10Z" fill="#efe4d3"/>
+      </g>
+      <g transform="translate(200 382)">
+        <rect x="-74" y="-14" width="148" height="18" rx="3" fill="#c48a52"/>
+        <rect x="-62" y="4" width="10" height="8" fill="#7a4a26"/><rect x="52" y="4" width="10" height="8" fill="#7a4a26"/>
+        <use href="#nigiri" x="-44" y="-18" style="color:#f08a5d"/>
+        <use href="#nigiri" x="0" y="-18" style="color:#c9303c"/>
+        <use href="#nigiri" x="44" y="-18" style="color:#f08a5d"/>
+        <line x1="4" y1="-22" x2="4" y2="-56" stroke="#c9a24a" stroke-width="1.6"/>
+        <rect x="4.5" y="-56" width="24" height="16" fill="#fff" stroke="#d6cbbd" stroke-width=".6"/>
+        <circle cx="16.5" cy="-48" r="4.8" fill="#d23b26"/>
+      </g>
+      <g stroke-linecap="round">
+        <line x1="104" y1="396" x2="172" y2="352" stroke="#141012" stroke-width="4"/>
+        <line x1="112" y1="398" x2="180" y2="356" stroke="#141012" stroke-width="4"/>
+      </g>
+      <g transform="translate(296 368)">
+        <rect x="-4" y="6" width="96" height="6" rx="2" fill="#141012"/>
+        <rect x="6" y="12" width="6" height="16" fill="#141012"/><rect x="78" y="12" width="6" height="16" fill="#141012"/>
+        <path d="M2,0 Q50,-10 98,-6 L98,-1 Q50,-5 2,4Z" fill="#d6dde0"/>
+        <rect x="-18" y="-2" width="22" height="8" rx="2" fill="#141012"/>
+        <rect x="2" y="-5" width="4" height="14" rx="1" fill="#c9a24a"/>
+      </g>
+    </svg>
+    <div class="duo">
+      <div class="star"><div class="face" id="f1"><img src="img/mama.jpg" alt="Mamá"></div><div class="tag">SASHIMILI</div></div>
+      <div class="star"><div class="face" id="f2"><img src="img/papa.jpg" alt="Papá"></div><div class="tag">SANYURAI</div></div>
+    </div>
+  </div>
+
+  <h1>Una cena de <em>maestro</em> para dos</h1>
+  <p class="lead">Plato a plato, sin prisa y sin fregar. Ustedes solo tienen que sentarse, mirar el mar y brindar.</p>
+
+  <section class="card" aria-label="Reserva">
+    <div class="main">
+      <p class="venue">Kensei</p>
+      <p class="sub">Japonés contemporáneo · Bahía del Duque</p>
+      <dl class="rows">
+        <div><dt>Cuándo</dt><dd>Sáb 16 ene 2027, cena</dd></div>
+        <div><dt>Dónde</dt><dd>Costa Adeje, junto al mar</dd></div>
+        <div><dt>Menú</dt><dd>Degustación Kensei</dd></div>
+        <div><dt>Comensales</dt><dd>2</dd></div>
+      </dl>
+    </div>
+    <div class="side"><div class="hanko" aria-label="Sello Kensei">剣聖</div><small><b>いただきます</b>¡Que aproveche!</small></div>
+  </section>
+
+  <div class="end">
+    <p class="big">Feliz aniversario.</p>
+    <p class="sm">Los queremos muchísimo.</p>
+  </div>
+  <button class="again" id="again" type="button">Repetir la entrada en escena</button>
+</main>
+<script>
+{
+  let seed = 11;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const NS = 'http://www.w3.org/2000/svg';
+  const rays = document.getElementById('rays');
+  for (let i = 0; i < 16; i++) {
+    const a = (i * 22.5) * Math.PI / 180, w = 5.8 * Math.PI / 180, R = 700;
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', `M210,206 L${(210 + R * Math.cos(a - w)).toFixed(1)},${(206 + R * Math.sin(a - w)).toFixed(1)} L${(210 + R * Math.cos(a + w)).toFixed(1)},${(206 + R * Math.sin(a + w)).toFixed(1)}Z`);
+    p.setAttribute('fill', '#d23b26');
+    rays.appendChild(p);
+  }
+  const g = document.getElementById('petals');
+  for (let i = 0; i < 16; i++) {
+    const u = document.createElementNS(NS, 'use');
+    u.setAttribute('href', '#petal');
+    u.setAttribute('x', (40 + rnd() * 380).toFixed(1));
+    u.setAttribute('y', (-20 - rnd() * 40).toFixed(1));
+    u.setAttribute('class', 'pet');
+    const d = 7 + rnd() * 6;
+    u.style.animationDuration = d.toFixed(2) + 's';
+    u.style.animationDelay = (-rnd() * d).toFixed(2) + 's';
+    g.appendChild(u);
+  }
+  document.getElementById('again').addEventListener('click', () => {
+    document.querySelectorAll('.star, h1').forEach(el => { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; });
+  });
+}
+</script>
+</body>
+</html>
