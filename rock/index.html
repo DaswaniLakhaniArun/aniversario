@@ -51,12 +51,13 @@ h1 em{font-style:normal;color:var(--red)}
 @keyframes pop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
 .lead{margin:0 0 22px;font-size:17px;color:var(--soft);max-width:34em}
 .ticket{display:grid;grid-template-columns:minmax(0,1fr) auto;background:var(--ink);color:#1a1012;border-radius:16px;position:relative;overflow:hidden}
-.main{padding:20px 20px 18px}
+.main{padding:20px 14px 18px 20px;min-width:0}
 .venue{font-family:Anton,Impact,sans-serif;font-size:26px;line-height:1.05;margin:0 0 14px}
 .rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin:0}
 .rows div{display:flex;flex-direction:column}
 .rows dt{font-size:13px;color:#6a5a5d}
-.rows dd{margin:0;font-weight:700;font-size:16px;white-space:nowrap}
+.rows dd{margin:0;font-weight:700;font-size:16px;line-height:1.25;white-space:normal;overflow-wrap:anywhere}
+.rows dd small{display:block;font-weight:500;font-size:13px;color:#6a5a5d}
 .stub{width:96px;border-left:2px dashed #b9a9a0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px 8px;background:var(--red);color:var(--ink)}
 .stub b{font-family:Anton,Impact,sans-serif;font-size:40px;line-height:1;font-weight:400}
 .stub small{font-size:13px;text-align:center;line-height:1.25}
@@ -195,10 +196,10 @@ h1 em{font-style:normal;color:var(--red)}
     <div class="main">
       <p class="venue">Hard Rock Hotel Tenerife</p>
       <dl class="rows">
-        <div><dt>Entrada</dt><dd>Sáb 16 ene 2027</dd></div>
-        <div><dt>Salida</dt><dd>Dom 17 ene 2027</dd></div>
-        <div><dt>Estancia</dt><dd>1 noche</dd></div>
-        <div><dt>Dónde</dt><dd>Adeje, sur de Tenerife</dd></div>
+        <div><dt>Entrada</dt><dd>Sáb 16 ene<small>2027</small></dd></div>
+        <div><dt>Salida</dt><dd>Dom 17 ene<small>2027</small></dd></div>
+        <div><dt>Estancia</dt><dd>1 noche<small>Solo una, pero buena</small></dd></div>
+        <div><dt>Dónde</dt><dd>Adeje<small>Sur de Tenerife</small></dd></div>
       </dl>
     </div>
     <div class="stub"><small>Admite</small><b>2</b><small>Solo ustedes dos</small></div>
